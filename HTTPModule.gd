@@ -2,7 +2,13 @@
 class_name HTTPModule extends Node
 
 
-func send_get(
+##
+## if [b]TRUE[/b] then POST, PUT, and PATCH data will be sended using JSON instead of www-form-urlencoded
+##
+@export var use_json_body: bool = true
+
+
+func send(
 	url: String,
 	headers: PackedStringArray,
 	data: Dictionary,
@@ -20,7 +26,39 @@ func send_get(
 		http_request))
 
 
-func send_post(
+func send_with_structure_data(
+	url: String,
+	headers: PackedStringArray,
+	data: Dictionary,
+	on_success: Callable,
+	on_failed: Callable,
+	http_method: HTTPClient.Method
+):
+	
+	var http_request: HTTPRequest = HTTPRequest.new()
+	add_child(http_request)
+	
+	if use_json_body:
+		headers.push_back("Content-Type: application/json")
+		http_request.request(
+			url,
+			headers,
+			http_method,
+			JSON.stringify(data))
+	else:
+		headers.push_back("Content-Type: application/x-www-form-urlencoded")
+		http_request.request(
+			url,
+			headers,
+			http_method,
+			_query_string_from_dict(data))
+	http_request.request_completed.connect(_handle_http_response.bind(
+		on_success,
+		on_failed,
+		http_request))
+
+
+func patch(
 	url: String,
 	headers: PackedStringArray,
 	data: Dictionary,
@@ -28,20 +66,40 @@ func send_post(
 	on_failed: Callable,
 ):
 	
-	var http_request: HTTPRequest = HTTPRequest.new()
-	add_child(http_request)
+	send_with_structure_data(url, headers, data, on_success, on_failed, HTTPClient.METHOD_PATCH)
+
+
+func delete(
+	url: String,
+	headers: PackedStringArray,
+	data: Dictionary,
+	on_success: Callable,
+	on_failed: Callable,
+):
 	
-	headers.push_back("Content-Type: application/x-www-form-urlencoded")
+	send_with_structure_data(url, headers, data, on_success, on_failed, HTTPClient.METHOD_DELETE)
+
+
+func post(
+	url: String,
+	headers: PackedStringArray,
+	data: Dictionary,
+	on_success: Callable,
+	on_failed: Callable,
+):
 	
-	http_request.request(
-		url,
-		headers,
-		HTTPClient.METHOD_POST,
-		_query_string_from_dict(data))
-	http_request.request_completed.connect(_handle_http_response.bind(
-		on_success,
-		on_failed,
-		http_request))
+	send_with_structure_data(url, headers, data, on_success, on_failed, HTTPClient.METHOD_POST)
+
+
+func put(
+	url: String,
+	headers: PackedStringArray,
+	data: Dictionary,
+	on_success: Callable,
+	on_failed: Callable,
+):
+	
+	send_with_structure_data(url, headers, data, on_success, on_failed, HTTPClient.METHOD_PUT)
 
 
 func _handle_http_response(

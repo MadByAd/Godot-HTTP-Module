@@ -6,7 +6,7 @@ extends Control
 
 func _ready() -> void:
 	
-	#http_module.send_get("http://localhost:8000", [],
+	#http_module.send("http://localhost:8000", [],
 	#{
 		#"foo" : "Hello",
 		#"bar" : "World",
@@ -15,18 +15,16 @@ func _ready() -> void:
 		#print("request success")
 		#print(result.body_text)
 	#, func(result: HTTPResult):
-		#print("request failed")
+		#print("request failed")s
 		#print(result.body_text)
 	#)
 	
-	http_module.send_post("http://localhost:8000", [],
+	http_module.delete("http://localhost:8000", [],
 	{
-		"foo" : "Hello",
-		"bar" : "World",
-		"array" : ["foo", "bar", "baz"],
-		"boolean" : true,
-		"int" : 6942,
-		"float" : 3.14,
+		"name"	 : "Aditya Wahyu Santoso",
+		#"age"	 : "18",
+		#"gender" : "male",
+		#"hobby"	 : ["programming", "writing", "drawing"],
 	}
 	, func(result: HTTPResult):
 		print("request success")
