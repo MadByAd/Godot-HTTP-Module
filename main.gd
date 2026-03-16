@@ -19,7 +19,7 @@ func _ready() -> void:
 		print(result.body_text)
 	)
 	
-	#http_module.delete("http://localhost:8000", [],
+	#http_module.post("http://localhost:8000", [],
 	#{
 		#"name"	 : "Aditya Wahyu Santoso",
 		##"age"	 : "18",
