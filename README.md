@@ -1,6 +1,6 @@
 # Godot HTTP Module
 
-The Godot HTTP Module is a simple GDScript library aims at simplifying sending HTTP Request using the Godot HTTP Request Node by providing an interface that is more easier to use. It support standard REST API such as GET, POST, PUT, PATCH, and DELETE and can also send the data in a HTML form like format, JSON and even can do multiple file uploads at the same time!
+The Godot HTTP Module is a simple GDScript addon aims at simplifying sending HTTP Request using the Godot HTTP Request Node by providing an interface that is more easier to use. It support standard REST API such as GET, POST, PUT, PATCH, and DELETE and can also send the data in a HTML form like format, JSON and even can do multiple file uploads at the same time!
 
 ## How To Use
 
